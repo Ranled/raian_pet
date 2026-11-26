@@ -1,0 +1,607 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAIAN PET â€” Living Pixel Desktop &amp; Android Companion</title>
+  <meta name="description" content="Download Raian Desktop Pet (.exe for Windows &amp; .apk for Android) â€” your living pixel-art buddy who perches on icons, lives in a movable cozy house, plays pixel ball, and chats with you." />
+  <link rel="icon" type="image/png" href="assets/logo.png?v=2" />
+  <link rel="shortcut icon" href="assets/favicon.ico?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ====================================================================
+       STICKY PIXEL NAVBAR
+       ==================================================================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-avatar">
+          <img src="assets/logo.png?v=2" alt="Raian pixel icon" />
+        </span>
+        <span class="brand-text">RAIAN<span>PET</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#demo">DEMO VIDEO</a>
+        <a href="#house">COZY HOUSE</a>
+        <a href="#features">FEATURES</a>
+        <a href="#download">DOWNLOAD</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="toggleWebPetBtn" class="px-btn px-btn-white px-btn-sm" type="button" title="Toggle live web Raian">
+          ðŸ¾ PET: ON
+        </button>
+        <a class="px-btn px-btn-primary px-btn-sm" href="#download">GET RAIAN</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ====================================================================
+         HERO SECTION â€” Blueprint Grid, Animated Blue Pixel Wave & 5 Real Poses
+         ==================================================================== -->
+    <section class="hero">
+      <div class="px-cloud px-cloud-1" aria-hidden="true"></div>
+      <div class="px-cloud px-cloud-2" aria-hidden="true"></div>
+      <canvas id="heroWaveCanvas" class="hero-wave-canvas" aria-hidden="true"></canvas>
+
+      <div class="container hero-content">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot"></span>
+          WINDOWS .EXE + ANDROID .APK // LIVING PIXEL BUDDY
+        </div>
+
+        <h1 class="hero-title">RAIAN <span class="accent">PET</span></h1>
+        <p class="hero-lead">
+          Your cheerful pixel-art desktop &amp; mobile companion. Watch Raian perch on desktop icons,
+          hang out in his movable cozy house, chase a 60 FPS pixel ball, and chat about life,
+          leadership &amp; work-life balance right on your screen.
+        </p>
+
+        <!-- Outfit Wardrobe Switcher (Updates 5-Panel Showcase + Live Web Raian!) -->
+        <div class="wardrobe-bar" role="group" aria-label="Choose Raian outfit">
+          <span class="wardrobe-label">WARDROBE &gt;&gt;</span>
+          <button class="wardrobe-btn active" data-outfit="default" type="button">ðŸ‘• CASUAL DENIM</button>
+          <button class="wardrobe-btn" data-outfit="sando" type="button">ðŸ©³ SANDO &amp; SHORTS</button>
+          <button class="wardrobe-btn" data-outfit="office" type="button">ðŸ‘” OFFICE ATTIRE</button>
+          <button class="wardrobe-btn" data-outfit="uniform" type="button">ðŸŽ“ SCHOOL UNIFORM A</button>
+        </div>
+
+        <!-- 5-Panel Angled Perspective Showcase Using Raian's ACTUAL Sprites -->
+        <div class="pose-strip" role="list" aria-label="Raian live poses">
+          <button class="pose-panel raian-perchable" data-pose-demo="fly" type="button">
+            <div class="pose-stage">
+              <img class="pose-sprite" data-pose-img="fly" src="assets/fly.png" alt="Raian flying with pixel wings" />
+            </div>
+            <span class="pose-tag">01 // FLYING</span>
+          </button>
+
+          <button class="pose-panel pose-panel-sit raian-perchable" data-pose-demo="sit" type="button">
+            <div class="pose-stage">
+              <div class="mock-folder" aria-hidden="true"></div>
+              <img class="pose-sprite" data-pose-img="sit" src="assets/sit.png" alt="Raian sitting on a desktop folder icon" />
+            </div>
+            <span class="pose-tag">02 // ICON PERCH</span>
+          </button>
+
+          <button class="pose-panel raian-perchable" data-pose-demo="idle" type="button">
+            <div class="pose-stage">
+              <img class="pose-sprite" data-pose-img="idle" src="assets/idle.png" alt="Raian standing idle smiling" />
+            </div>
+            <span class="pose-tag">03 // RAIAN HERO</span>
+          </button>
+
+          <button class="pose-panel raian-perchable" data-pose-demo="eat" type="button">
+            <div class="pose-stage">
+              <img class="pose-sprite" data-pose-img="eat" src="assets/eat.png" alt="Raian eating a snack" />
+            </div>
+            <span class="pose-tag">04 // SNACK TIME</span>
+          </button>
+
+          <button class="pose-panel raian-perchable" data-pose-demo="sleep" type="button">
+            <div class="pose-stage">
+              <span class="zzz-float" aria-hidden="true">Zzz</span>
+              <img class="pose-sprite" data-pose-img="sleep" src="assets/sleep.png" alt="Raian sleeping cozily" />
+            </div>
+            <span class="pose-tag">05 // COZY NAP</span>
+          </button>
+        </div>
+
+        <!-- Primary Download Buttons (.EXE & .APK) -->
+        <div class="hero-cta-row">
+          <a class="px-btn px-btn-primary px-btn-lg raian-perchable" href="downloads/Raian_Desktop_Pet.exe" download="Raian_Desktop_Pet.exe">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="6" y="1" width="4" height="7"/><rect x="3" y="6" width="10" height="2"/><rect x="5" y="8" width="6" height="2"/><rect x="7" y="10" width="2" height="2"/><rect x="2" y="13" width="12" height="2"/></svg>
+            <span>
+              DOWNLOAD .EXE
+              <span class="px-sub-badge">Windows 10/11 â€¢ 86.5 MB â€¢ v3</span>
+            </span>
+          </a>
+          <a class="px-btn px-btn-white px-btn-lg raian-perchable" href="downloads/Raian_Pet_Android.apk" download="Raian_Pet_Android.apk">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="6" y="1" width="4" height="7"/><rect x="3" y="6" width="10" height="2"/><rect x="5" y="8" width="6" height="2"/><rect x="7" y="10" width="2" height="2"/><rect x="2" y="13" width="12" height="2"/></svg>
+            <span>
+              DOWNLOAD .APK
+              <span class="px-sub-badge">Android Companion â€¢ 62.8 MB</span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Live Interactive Controls for Web Raian Right on the Page -->
+        <div class="sandbox-strip">
+          <span class="sandbox-label">TRY LIVE RAIAN ON THIS PAGE &gt;&gt;</span>
+          <button class="sandbox-chip" id="btnWebTalk" type="button">ðŸ’¬ Talk to Raian</button>
+          <button class="sandbox-chip" id="btnWebBall" type="button">âš½ Toss Pixel Ball</button>
+          <button class="sandbox-chip" id="btnWebPerch" type="button">ðŸª‘ Perch on Card</button>
+          <button class="sandbox-chip" id="btnWebFly" type="button">ðŸª½ Take Flight</button>
+          <button class="sandbox-chip" id="btnWebFeed" type="button">ðŸŒ¯ Feed Snack</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scrolling Pixel Feature Ticker -->
+    <div class="pixel-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>â˜… <b>ICON &amp; WINDOW PERCHING</b></span>
+        <span>â˜… <b>MOVABLE COZY HOUSE</b></span>
+        <span>â˜… <b>60 FPS PIXEL BALL TOY</b></span>
+        <span>â˜… <b>LIFE &amp; LEADERSHIP CHAT</b></span>
+        <span>â˜… <b>POMODORO FOCUS BUDDY</b></span>
+        <span>â˜… <b>PIXEL RPG MENUS</b></span>
+        <span>â˜… <b>WINDOWS .EXE + ANDROID .APK</b></span>
+        <span>â˜… <b>ICON &amp; WINDOW PERCHING</b></span>
+        <span>â˜… <b>MOVABLE COZY HOUSE</b></span>
+        <span>â˜… <b>60 FPS PIXEL BALL TOY</b></span>
+        <span>â˜… <b>LIFE &amp; LEADERSHIP CHAT</b></span>
+        <span>â˜… <b>POMODORO FOCUS BUDDY</b></span>
+        <span>â˜… <b>PIXEL RPG MENUS</b></span>
+        <span>â˜… <b>WINDOWS .EXE + ANDROID .APK</b></span>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         SAMPLE VIDEO SHOWCASE â€” Real Recorded Feature Demo + Chapter Jumps
+         ==================================================================== -->
+    <section id="demo" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">[ 01 // LIVE ACTION SHOWCASE ]</span>
+            <h2 class="section-title">SEE RAIAN IN ACTION</h2>
+            <p class="section-sub">
+              Watch Raian walk your taskbar, fly onto desktop icons, chill in his Day-to-Night
+              movable house, kick his pixel ball, chat, and cheer you through Pomodoro sprints.
+            </p>
+          </div>
+          <button id="replayDemoBtn" class="px-btn px-btn-white px-btn-sm" type="button">â†» REPLAY DEMO</button>
+        </div>
+
+        <div class="video-window raian-perchable">
+          <div class="video-titlebar">
+            <div class="titlebar-dots">
+              <span class="tb-dot gold"></span>
+              <span class="tb-dot sky"></span>
+              <span class="tb-dot"></span>
+            </div>
+            <span class="titlebar-name">RAIAN_PET_DEMO.MP4 â€” 1280Ã—720 FEATURE WALKTHROUGH</span>
+            <span class="titlebar-name" id="demoTimeLabel">00:00 / 00:26</span>
+          </div>
+
+          <div class="video-stage">
+            <video
+              id="demoVideo"
+              src="assets/raian-demo.mp4"
+              poster="assets/demo-poster.png"
+              controls
+              autoplay
+              muted
+              loop
+              playsinline
+            ></video>
+          </div>
+
+          <div class="chapter-strip" id="chapterStrip">
+            <button class="chapter-btn active" data-time="0" type="button">
+              <span class="ch-num">01 â€¢ 0:00</span>Icon Perching
+            </button>
+            <button class="chapter-btn" data-time="4.6" type="button">
+              <span class="ch-num">02 â€¢ 0:05</span>Movable House
+            </button>
+            <button class="chapter-btn" data-time="10.1" type="button">
+              <span class="ch-num">03 â€¢ 0:10</span>Pixel Ball Toy
+            </button>
+            <button class="chapter-btn" data-time="14.6" type="button">
+              <span class="ch-num">04 â€¢ 0:15</span>Menus &amp; Chat
+            </button>
+            <button class="chapter-btn" data-time="19.1" type="button">
+              <span class="ch-num">05 â€¢ 0:19</span>Focus &amp; Music
+            </button>
+            <button class="chapter-btn" data-time="22.6" type="button">
+              <span class="ch-num">06 â€¢ 0:23</span>.EXE &amp; .APK
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         "MORE THAN JUST A DESKTOP PET" + INTERACTIVE COZY HOUSE
+         ==================================================================== -->
+    <section id="house" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">[ 02 // INTERACTIVE PREVIEW ]</span>
+            <h2 class="section-title">MORE THAN JUST A DESKTOP PET</h2>
+            <p class="section-sub">
+              Try Raian's real pixel cutaway house right here! Switch Day/Sunset/Night skies,
+              toggle the cozy lamps, or click a room to send the live web Raian inside.
+            </p>
+          </div>
+        </div>
+
+        <div class="house-grid">
+          <!-- Reference-2 Style Electric-Blue Numbered Carousel Card -->
+          <div class="px-card-blue carousel-card raian-perchable">
+            <div>
+              <div class="carousel-top">
+                <span class="carousel-num" id="slideNum">01</span>
+                <span class="carousel-tag" id="slideTag">LIVING BUDDY</span>
+              </div>
+              <h3 class="carousel-title" id="slideTitle">PERCHES ON ICONS &amp; WINDOWS</h3>
+              <p class="carousel-desc" id="slideDesc">
+                Raian automatically spots visible desktop icons and open app titlebars, flies up
+                with his pixel wings, sits or stands on them, and rides smoothly along if you move a window.
+              </p>
+            </div>
+            <div class="carousel-controls">
+              <span class="carousel-counter" id="slideCounter">01 / 04</span>
+              <div class="carousel-arrows">
+                <button class="arrow-btn" id="slidePrev" type="button" aria-label="Previous highlight">â†</button>
+                <button class="arrow-btn" id="slideNext" type="button" aria-label="Next highlight">â†’</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real Interactive Pixel Cutaway House Stage -->
+          <div class="px-card house-stage-card raian-perchable" id="houseStageCard" data-sky="day">
+            <div class="house-toolbar">
+              <div class="sky-pills">
+                <button class="sky-pill active" data-sky-pick="day" type="button">â˜€ DAY</button>
+                <button class="sky-pill" data-sky-pick="sunset" type="button">ðŸŒ‡ SUNSET</button>
+                <button class="sky-pill" data-sky-pick="night" type="button">ðŸŒ™ NIGHT</button>
+              </div>
+              <button class="sky-pill" id="houseLampToggle" type="button">ðŸ’¡ LAMPS: OFF</button>
+            </div>
+
+            <div class="house-wrap" id="houseWrap">
+              <span class="smoke-puff" aria-hidden="true"></span>
+              <span class="smoke-puff s2" aria-hidden="true"></span>
+              <span class="smoke-puff s3" aria-hidden="true"></span>
+              <div class="house-window-sky" aria-hidden="true"></div>
+              <div class="house-lamp-glow lamp-left" aria-hidden="true"></div>
+              <div class="house-lamp-glow lamp-right" aria-hidden="true"></div>
+              <img class="house-img" src="assets/house.png" alt="Raian's cutaway pixel house with bed, armchair, and dining table" />
+            </div>
+
+            <div class="house-zone-btns">
+              <button class="house-zone-btn" data-house-zone="bed" type="button">ðŸ› BED (SLEEP)</button>
+              <button class="house-zone-btn" data-house-zone="couch" type="button">ðŸ›‹ ARMCHAIR (SIT)</button>
+              <button class="house-zone-btn" data-house-zone="table" type="button">ðŸŒ¯ TABLE (EAT)</button>
+              <button class="house-zone-btn" data-house-zone="roof" type="button">ðŸ  ROOF (PERCH)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FEATURES GRID â€” 6 Notched Blue & White Pixel Cards
+         ==================================================================== -->
+    <section id="features" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">[ 03 // PACKED WITH PERSONALITY ]</span>
+            <h2 class="section-title">EVERYTHING RAIAN CAN DO</h2>
+            <p class="section-sub">
+              Click any card to see live Raian react right on this webpage.
+            </p>
+          </div>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-pill-card raian-perchable" data-feat-action="perch">
+            <div class="feat-top">
+              <div class="feat-icon-box">ðŸ“</div>
+              <h3 class="feat-title">ICON &amp; WINDOW PERCHING</h3>
+            </div>
+            <p class="feat-desc">
+              Sits and stands on your actual desktop icons and open app titlebarsâ€”or drag &amp; drop him right onto any shortcut.
+            </p>
+          </article>
+
+          <article class="feature-pill-card raian-perchable" data-feat-action="house">
+            <div class="feat-top">
+              <div class="feat-icon-box">ðŸ </div>
+              <h3 class="feat-title">MOVABLE COZY HOUSE</h3>
+            </div>
+            <p class="feat-desc">
+              Drag his pixel cutaway house anywhere across monitors. Features real-time Day/Sunset/Night skies, lamps, smoke &amp; Bond decor.
+            </p>
+          </article>
+
+          <article class="feature-pill-card raian-perchable" data-feat-action="talk">
+            <div class="feat-top">
+              <div class="feat-icon-box">ðŸ’¬</div>
+              <h3 class="feat-title">SIMPLE CHAT &amp; WISDOM</h3>
+            </div>
+            <p class="feat-desc">
+              Talk naturally in the pixel chat window or gliding speech bubbleâ€”packed with life, leadership, workaholic check-ins &amp; optional Ollama AI.
+            </p>
+          </article>
+
+          <article class="feature-pill-card raian-perchable" data-feat-action="ball">
+            <div class="feat-top">
+              <div class="feat-icon-box">âš½</div>
+              <h3 class="feat-title">SMOOTH 60 FPS PIXEL BALL</h3>
+            </div>
+            <p class="feat-desc">
+              Spawn a bouncy pixel ball anytime and watch Raian sprint, jump, and kick it cleanly across your monitor at 60 FPS.
+            </p>
+          </article>
+
+          <article class="feature-pill-card raian-perchable" data-feat-action="focus">
+            <div class="feat-top">
+              <div class="feat-icon-box">ðŸŽ¯</div>
+              <h3 class="feat-title">FOCUS BUDDY &amp; AWARENESS</h3>
+            </div>
+            <p class="feat-desc">
+              Built-in Pomodoro timer, Bond XP diary, Spotify music headphones, low-battery reminders, AFK welcome-backs, and fullscreen auto-tuck.
+            </p>
+          </article>
+
+          <article class="feature-pill-card raian-perchable" data-feat-action="download">
+            <div class="feat-top">
+              <div class="feat-icon-box">ðŸ“±</div>
+              <h3 class="feat-title">PIXEL RPG UI &amp; ANDROID</h3>
+            </div>
+            <p class="feat-desc">
+              Smooth pixel-art right-click HUD, 5-tab Control Center, plus a native Kotlin Android APK companion so Raian travels in your pocket.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         HIGH-CONTRAST BLUEPRINT DOWNLOAD HUB (.EXE + .APK)
+         ==================================================================== -->
+    <section id="download" class="download-band reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">[ 04 // DIRECT DOWNLOADS ]</span>
+            <h2 class="section-title">DOWNLOAD RAIAN PET</h2>
+            <p class="section-sub">
+              100% free, standalone, offline-ready. Grab the latest Windows desktop executable or Android APK right below.
+            </p>
+          </div>
+        </div>
+
+        <div class="dl-grid">
+          <!-- Windows .EXE Card -->
+          <div class="dl-card raian-perchable">
+            <div>
+              <div class="dl-card-head">
+                <div>
+                  <h3 class="dl-platform">WINDOWS DESKTOP (.EXE)</h3>
+                  <div class="dl-meta" id="exeMeta">Windows 10 / 11 â€¢ Portable Standalone</div>
+                </div>
+                <span class="dl-badge">LATEST V3</span>
+              </div>
+
+              <ul class="dl-list" style="margin-top: 16px;">
+                <li>Desktop icon &amp; open window titlebar perching</li>
+                <li>Movable Day/Sunset/Night Cozy House + unlockable Bond decor</li>
+                <li>Smooth 60 FPS pixel menus, spring-follow speech bubble &amp; ball toy</li>
+                <li>Simple life/leadership/workaholic chat + optional local Ollama AI</li>
+                <li>Pomodoro Focus Buddy, music headphones &amp; custom voiceovers</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="dl-steps" style="margin-bottom: 14px;">
+                <b>Quick Start:</b> 1. Download <code>Raian_Desktop_Pet.exe</code> â†’ 2. Double-click to launch (if Windows SmartScreen appears, click <i>More info â†’ Run anyway</i>) â†’ 3. Right-click Raian anytime for the pixel RPG menu!
+              </div>
+              <a class="px-btn px-btn-primary" href="downloads/Raian_Desktop_Pet.exe" download="Raian_Desktop_Pet.exe">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="6" y="1" width="4" height="7"/><rect x="3" y="6" width="10" height="2"/><rect x="5" y="8" width="6" height="2"/><rect x="7" y="10" width="2" height="2"/><rect x="2" y="13" width="12" height="2"/></svg>
+                DOWNLOAD RAIAN_DESKTOP_PET.EXE
+              </a>
+            </div>
+          </div>
+
+          <!-- Android .APK Card -->
+          <div class="dl-card raian-perchable">
+            <div>
+              <div class="dl-card-head">
+                <div>
+                  <h3 class="dl-platform">ANDROID COMPANION (.APK)</h3>
+                  <div class="dl-meta">Android 8.0+ â€¢ 62.8 MB â€¢ Native Kotlin</div>
+                </div>
+                <span class="dl-badge android">MOBILE APK</span>
+              </div>
+
+              <ul class="dl-list" style="margin-top: 16px;">
+                <li>Floating pixel Raian walking on top of your phone apps</li>
+                <li>Interactive touch drag-and-drop with playful gravity physics</li>
+                <li>Floating speech bubbles with customizable frequency</li>
+                <li>Live size, speed, and bubble sliders â€” instant updates</li>
+                <li>Clean Jetpack Compose control panel &amp; lightweight background service</li>
+              </ul>
+            </div>
+
+            <div>
+              <div class="dl-steps" style="margin-bottom: 14px;">
+                <b>Quick Install:</b> 1. Download <code>Raian_Pet_Android.apk</code> on your phone â†’ 2. Tap to install (allow <i>Install unknown apps</i> if prompted) â†’ 3. Grant <i>Display over other apps</i> &amp; toggle Raian ON!
+              </div>
+              <a class="px-btn px-btn-white" href="downloads/Raian_Pet_Android.apk" download="Raian_Pet_Android.apk">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="6" y="1" width="4" height="7"/><rect x="3" y="6" width="10" height="2"/><rect x="5" y="8" width="6" height="2"/><rect x="7" y="10" width="2" height="2"/><rect x="2" y="13" width="12" height="2"/></svg>
+                DOWNLOAD RAIAN_PET_ANDROID.APK
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         PIXEL FAQ ACCORDION + STANDING RAIAN
+         ==================================================================== -->
+    <section id="faq" class="section reveal">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">[ 05 // QUESTIONS ]</span>
+            <h2 class="section-title">FREQUENTLY ASKED QUESTIONS</h2>
+          </div>
+        </div>
+
+        <div class="faq-layout">
+          <aside class="px-card faq-mascot raian-perchable">
+            <img data-pose-img="idle" src="assets/idle.png" alt="Raian standing beside FAQ" />
+            <div class="faq-mascot-caption">GOT QUESTIONS?<br />CLICK ME TO CHAT!</div>
+          </aside>
+
+          <div class="faq-grid">
+            <div class="faq-item open">
+              <button class="faq-q" type="button">
+                IS RAIAN PET FREE TO DOWNLOAD?
+                <span class="faq-plus">âˆ’</span>
+              </button>
+              <div class="faq-a">
+                Yes! Both the Windows <code>.exe</code> desktop companion and Android <code>.apk</code> are completely free, standalone, and work offline with zero sign-up required.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-q" type="button">
+                DO I NEED OLLAMA TO CHAT WITH RAIAN?
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-a">
+                Nope! Raian has a built-in conversational brain for life, leadership, workaholic check-ins, encouragement, reminders, and mini-games. Connecting Ollama in AI Settings is completely optional.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-q" type="button">
+                CAN I MOVE RAIAN'S HOUSE ANYWHERE?
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-a">
+                Yes! Hover over the house and left-click drag it anywhere across your monitor(s). Raian, his speech bubble, and his flight path smoothly followâ€”and your spot is saved automatically.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-q" type="button">
+                WILL IT LAG MY PC OR BLOCK FULLSCREEN GAMES?
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-a">
+                No! Raian runs lightweight native Win32 overlays (~1ms/frame) and automatically tucks quietly into a corner whenever you watch fullscreen videos or play fullscreen games.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-q" type="button">
+                WHY DOES WINDOWS SMARTSCREEN POP UP?
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-a">
+                Because Raian is an indie unsigned Python executable packaged with PyInstaller. Click <b>More info â†’ Run anyway</b> on first launch, or run directly from source with Python 3.12.
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button class="faq-q" type="button">
+                HOW DO I INTERACT WITH RAIAN ON THIS SITE?
+                <span class="faq-plus">+</span>
+              </button>
+              <div class="faq-a">
+                Look at the bottom of your screenâ€”Raian is living right here! Click him to talk, drag &amp; drop him onto any card, rub his head for pixel hearts, right-click for his mini menu, or toss his pixel ball!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <span class="brand-avatar"><img src="assets/logo.png?v=2" alt="" /></span>
+        <span class="brand-text">RAIAN<span>PET</span></span>
+      </div>
+      <div>Built with pixels, care &amp; anti-burnout reminders â€¢ Windows (.exe) &amp; Android (.apk)</div>
+      <div style="display:flex; gap:10px;">
+        <a class="px-btn px-btn-primary px-btn-sm" href="downloads/Raian_Desktop_Pet.exe" download="Raian_Desktop_Pet.exe">.EXE</a>
+        <a class="px-btn px-btn-white px-btn-sm" href="downloads/Raian_Pet_Android.apk" download="Raian_Pet_Android.apk">.APK</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       ACTUAL LIVING WEB RAIAN COMPANION LAYER
+       ==================================================================== -->
+  <div class="web-pet-layer" id="webPetLayer" aria-live="polite">
+    <div class="web-ball" id="webBall" title="Drag or click to toss Raian's pixel ball!"></div>
+    <div class="web-perch-hint" id="webPerchHint">â–¸ Drop to perch here!</div>
+
+    <div class="web-bubble" id="webBubble">
+      <div class="web-bubble-head">
+        <span class="web-bubble-name">RAIAN â˜… LIVE</span>
+        <button class="web-bubble-close" id="webBubbleClose" type="button" aria-label="Close bubble">Ã—</button>
+      </div>
+      <div class="web-bubble-text" id="webBubbleText"></div>
+      <div class="web-bubble-choices" id="webBubbleChoices"></div>
+      <form class="web-bubble-form" id="webBubbleForm">
+        <input class="web-bubble-input" id="webBubbleInput" type="text" placeholder="Talk to Raian..." autocomplete="off" />
+        <button class="web-bubble-send" type="submit">SEND</button>
+      </form>
+    </div>
+
+    <div class="web-pet" id="webPet" title="Click to talk â€¢ Drag to move â€¢ Right-click for menu">
+      <div class="web-pet-shadow" id="webPetShadow"></div>
+      <img class="web-pet-sprite" id="webPetSprite" src="assets/idle.png" alt="Live interactive Raian pet" />
+    </div>
+
+    <div class="web-pet-menu" id="webPetMenu">
+      <div class="web-pet-menu-title">RAIAN WEB MENU</div>
+      <button type="button" data-pet-cmd="talk">â–¸ Talk to Raian</button>
+      <button type="button" data-pet-cmd="ball">â–¸ Toss Pixel Ball</button>
+      <button type="button" data-pet-cmd="perch">â–¸ Perch on a Card</button>
+      <button type="button" data-pet-cmd="fly">â–¸ Take Flight</button>
+      <button type="button" data-pet-cmd="eat">â–¸ Feed Snack</button>
+      <button type="button" data-pet-cmd="sleep">â–¸ Take a Nap</button>
+      <div class="web-pet-menu-title" style="margin-top:6px;">OUTFITS</div>
+      <div class="web-menu-outfits">
+        <button type="button" data-pet-outfit="default">Denim</button>
+        <button type="button" data-pet-outfit="sando">Sando</button>
+        <button type="button" data-pet-outfit="office">Office</button>
+        <button type="button" data-pet-outfit="uniform">Uniform</button>
+      </div>
+      <button type="button" data-pet-cmd="download">â–¸ Jump to Downloads</button>
+    </div>
+  </div>
+
+  <script src="raian-live.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
